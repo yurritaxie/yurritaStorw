@@ -1,0 +1,1126 @@
+{
+  "contentPackVersion": "v1.0",
+  "domain": "vue3-quickstart",
+  "stage": 1,
+  "domains": [
+    {
+      "id": "vue3-quickstart",
+      "title": "Vue3 快速上手与基础",
+      "stage": 1
+    },
+    {
+      "id": "vue3-components",
+      "title": "组件与复用进阶",
+      "stage": 2,
+      "placeholder": true
+    },
+    {
+      "id": "vue3-ecosystem",
+      "title": "路由状态与生态",
+      "stage": 3,
+      "placeholder": true
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "title": "快速上手与基础",
+      "unlocked": true
+    },
+    {
+      "id": 2,
+      "title": "组件与复用进阶",
+      "unlocked": false
+    },
+    {
+      "id": 3,
+      "title": "路由状态与生态",
+      "unlocked": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "vue.what-is",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [],
+      "title": "什么是 Vue：声明式渲染与响应性",
+      "review_weight": 5,
+      "estimated_minutes": 30,
+      "objectives": [
+        "能用自己的话说明 Vue 是用于构建用户界面的渐进式 JavaScript 框架",
+        "能区分「声明式渲染」与「命令式操作 DOM」",
+        "能说明响应性：状态变化时 Vue 自动更新相关 DOM"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.what-is.r1",
+          "prompt": "Vue 文档把框架的两个核心功能概括成哪两点？",
+          "answer_keys": [
+            "声明式渲染（模板描述状态与 DOM 的关系）",
+            "响应性（状态变化时自动更新 DOM）"
+          ]
+        },
+        {
+          "id": "vue.what-is.r2",
+          "prompt": "为什么说「用 createApp(...).mount('#app')」已经体现了 Vue 的用法入口？",
+          "answer_keys": [
+            "createApp 创建应用实例",
+            "mount 把根组件挂到容器上开始渲染"
+          ]
+        },
+        {
+          "id": "vue.what-is.r3",
+          "prompt": "学习 Vue 指南前，官方默认你已熟悉哪些基础？",
+          "answer_keys": [
+            "HTML / CSS / JavaScript 基本熟悉",
+            "完全零基础不建议直接从框架入门"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在演练场或 CDN 页面跑通最小计数器，观察点击后 DOM 自动更新。",
+        "steps": [
+          "打开 Vue 演练场或按快速上手写一个带 count 的按钮。",
+          "点击按钮让 count 自增，确认界面数字同步变化且你没有手写 querySelector 改文本。",
+          "用一句话写下：这段代码里哪部分是「声明式」，哪部分依赖「响应性」。"
+        ],
+        "expect": "界面随 count 更新；能口述声明式模板与响应式状态的分工。"
+      },
+      "misconceptions": [
+        "以为 Vue 只是「另一个 jQuery」，仍以命令式改 DOM 为主。",
+        "以为必须先学完整个生态（Router/Pinia）才能理解核心。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-explain-core"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.progressive",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.what-is"
+      ],
+      "title": "渐进式框架与多种使用方式",
+      "review_weight": 3,
+      "estimated_minutes": 25,
+      "objectives": [
+        "能解释「渐进式」：可按场景从小增强到完整 SPA/SSR 逐步采用",
+        "能列举至少三种使用 Vue 的方式（如 CDN 增强、SPA、SSR/SSG）",
+        "能说明：核心概念在不同集成方式间通用"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.progressive.r1",
+          "prompt": "「渐进式框架」对初学者意味着什么？",
+          "answer_keys": [
+            "不必一次用完全部能力",
+            "可从简单场景起步，概念可迁移到复杂项目"
+          ]
+        },
+        {
+          "id": "vue.progressive.r2",
+          "prompt": "举三种文档提到的 Vue 使用形态。",
+          "answer_keys": [
+            "无构建步骤增强静态 HTML",
+            "单页应用 SPA",
+            "SSR / SSG / 嵌入 Web Components 等任一"
+          ]
+        },
+        {
+          "id": "vue.progressive.r3",
+          "prompt": "为什么说核心知识在各种用例中仍然通用？",
+          "answer_keys": [
+            "声明式渲染与响应性贯穿各场景",
+            "差异主要在工程集成与渲染策略，不在「另起一套 Vue」"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "对照官方简介，为自己当前项目选一种「起步形态」并写下理由。",
+        "steps": [
+          "阅读简介中的「渐进式框架」列表。",
+          "假设你要给已有静态页加一点交互：选 CDN 还是 Vite SPA？写 2 句理由。",
+          "再假设你要做完整后台 SPA：选型是否变化？写 1 句。"
+        ],
+        "expect": "能按复杂度选型，而不是默认「所有项目都必须上 Nuxt」。"
+      },
+      "misconceptions": [
+        "以为「用了 Vue 就必须立刻上 Router + Pinia + SSR」。",
+        "以为不同使用方式的核心 API 完全不互通。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-explain-core"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.cdn",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.progressive"
+      ],
+      "title": "通过 CDN 使用 Vue（全局构建与 ESM）",
+      "review_weight": 4,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能写出用 script 标签引入 vue.global.js 并用 createApp 挂载的最小页面",
+        "能对比全局构建与 ES 模块构建（vue.esm-browser.js）的导入方式",
+        "能说明无构建步骤时通常无法使用 SFC 语法"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.cdn.r1",
+          "prompt": "CDN 全局构建里，顶层 API 挂在哪里？如何取出 createApp？",
+          "answer_keys": [
+            "挂在全局 Vue 对象上",
+            "const { createApp } = Vue"
+          ]
+        },
+        {
+          "id": "vue.cdn.r2",
+          "prompt": "为何文档其余部分常写 import { createApp } from 'vue'，而浏览器 CDN 示例要用 ESM URL 或 import map？",
+          "answer_keys": [
+            "浏览器需要能解析模块 URL",
+            "import map 可把 'vue' 映射到 CDN 的 esm-browser 构建"
+          ]
+        },
+        {
+          "id": "vue.cdn.r3",
+          "prompt": "无构建步骤使用 Vue 的主要限制是什么？",
+          "answer_keys": [
+            "无法直接使用单文件组件 SFC 语法",
+            "更适合增强静态 HTML / 简单页面"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "本地用两种方式之一（global 或 ESM）跑通 Hello Vue。",
+        "steps": [
+          "新建 HTML，用 unpkg/jsdelivr 引入 vue@3 的 global 或 esm-browser 构建。",
+          "用 createApp + Options data 或 setup+ref 渲染 {{ message }}。",
+          "用本地静态服务器打开（ESM 不要用 file://），确认渲染成功。"
+        ],
+        "expect": "页面显示绑定文本；知道 global 与 ESM 导入差异；明白 SFC 需要构建工具。"
+      },
+      "misconceptions": [
+        "以为用了 CDN 就可以直接写 .vue 单文件组件。",
+        "用 file:// 打开含 ES module 的页面却不知道会失败。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-explain-core"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.create-vue",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.what-is"
+      ],
+      "title": "create-vue：官方 Vite 脚手架",
+      "review_weight": 5,
+      "estimated_minutes": 35,
+      "objectives": [
+        "能说明官方推荐用 npm create vue@latest（create-vue）搭建基于 Vite 的 SPA",
+        "能列出脚手架常见可选能力（TS、Router、Pinia、测试、ESLint 等）并知道不确定时可先选 No",
+        "能说明生成项目默认示例偏向组合式 API + <script setup>"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.create-vue.r1",
+          "prompt": "本地创建 Vue SPA 的官方脚手架命令（npm）是什么？",
+          "answer_keys": [
+            "npm create vue@latest",
+            "底层是 create-vue + Vite"
+          ]
+        },
+        {
+          "id": "vue.create-vue.r2",
+          "prompt": "脚手架提示可选功能时，不确定怎么办？",
+          "answer_keys": [
+            "可直接回车选 No",
+            "之后仍可按需手动加依赖"
+          ]
+        },
+        {
+          "id": "vue.create-vue.r3",
+          "prompt": "create-vue 生成项目里示例组件默认用什么 API 风格？",
+          "answer_keys": [
+            "组合式 API",
+            "配合 <script setup>，而非选项式 API"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "用 create-vue 生成一个最小项目（多数选项选 No）并确认目录结构。",
+        "steps": [
+          "确认 Node.js 版本满足文档前提（^22.18.0 || >=24.12.0，以你环境文档为准）。",
+          "运行 npm create vue@latest，项目名自定，可选功能先尽量 No。",
+          "查看生成的 package.json 与 src/App.vue，确认是 Vite + Vue SFC。"
+        ],
+        "expect": "本地有可识别的 Vite Vue 项目骨架；能指出主入口与 App.vue。"
+      },
+      "misconceptions": [
+        "以为必须在脚手架里一次性勾选 Router/Pinia/测试才算「正确项目」。",
+        "把 create-vue 与旧版 vue-cli 混为一谈且不更新知识。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-scaffold"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.dev-workflow",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.create-vue"
+      ],
+      "title": "安装依赖、开发服务器与生产构建",
+      "review_weight": 5,
+      "estimated_minutes": 30,
+      "objectives": [
+        "能按文档完成 cd → install → run dev 启动开发服务器",
+        "能说明 npm run build 会产出 ./dist 生产构建",
+        "能区分开发服务器（热更新体验）与生产构建（部署产物）"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.dev-workflow.r1",
+          "prompt": "create-vue 项目创建后，启动开发服务器的典型三步是什么？",
+          "answer_keys": [
+            "进入项目目录",
+            "安装依赖（npm install 等）",
+            "npm run dev（或包管理器等价命令）"
+          ]
+        },
+        {
+          "id": "vue.dev-workflow.r2",
+          "prompt": "准备上线时通常运行哪条命令？产物默认在哪？",
+          "answer_keys": [
+            "npm run build",
+            "产物在 ./dist"
+          ]
+        },
+        {
+          "id": "vue.dev-workflow.r3",
+          "prompt": "dev 与 build 的职责如何一句话区分？",
+          "answer_keys": [
+            "dev：本地开发与热更新",
+            "build：生成可部署的优化产物"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在 create-vue 项目中跑通 dev，并执行一次 build 查看 dist。",
+        "steps": [
+          "在项目里安装依赖并 npm run dev，浏览器打开提示的本地 URL。",
+          "改动 App.vue 中一处文案，确认热更新可见（或刷新后可见）。",
+          "运行 npm run build，确认生成 dist 并浏览其大致内容（不要部署机密）。"
+        ],
+        "expect": "dev 可访问；build 生成 dist；能口述二者差别。"
+      },
+      "misconceptions": [
+        "以为 run dev 的产物可以直接当生产服务器长期对外。",
+        "从未执行过 build，却声称「已经会部署 Vue」。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-scaffold"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.create-app",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.cdn",
+        "vue.dev-workflow"
+      ],
+      "title": "createApp、根组件与挂载",
+      "review_weight": 5,
+      "estimated_minutes": 35,
+      "objectives": [
+        "能写出 createApp(根组件).mount(容器) 的基本流程",
+        "能说明根组件与组件树的关系：其他组件作为其子组件",
+        "能说明应在配置/注册完成后再 mount；容器元素本身不是应用的一部分"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.create-app.r1",
+          "prompt": "每个 Vue 应用如何创建？挂载方法叫什么？",
+          "answer_keys": [
+            "通过 createApp 创建应用实例",
+            "调用 mount 并传入 DOM 或选择器"
+          ]
+        },
+        {
+          "id": "vue.create-app.r2",
+          "prompt": "SFC 项目里根组件通常从哪里来？",
+          "answer_keys": [
+            "从 App.vue 等文件 import",
+            "createApp(App).mount('#app')"
+          ]
+        },
+        {
+          "id": "vue.create-app.r3",
+          "prompt": "为什么说「容器元素自己不会被视为应用的一部分」？",
+          "answer_keys": [
+            "根组件内容渲染在容器内部",
+            "容器只是挂载点"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在 Vite 项目或 CDN 页中定位 createApp/mount，并改挂载选择器做一次对照。",
+        "steps": [
+          "打开 main.ts/main.js，找到 createApp 与 mount。",
+          "确认 index.html 中存在对应的容器节点（如 #app）。",
+          "把挂载选择器与 HTML id 故意写错一次，观察失败；再改回验证。"
+        ],
+        "expect": "理解应用实例、根组件、挂载容器三者关系；配置应在 mount 前完成。"
+      },
+      "misconceptions": [
+        "以为可以把多个互不相关的大型页面硬塞进同一个根实例而无需思考边界。",
+        "在资源注册完成前就 mount，导致全局组件不可用。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-scaffold",
+        "vue-stage1-explain-core"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.api-styles",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.what-is"
+      ],
+      "title": "选项式 API 与组合式 API",
+      "review_weight": 4,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能对比 Options API（data/methods/this）与 Composition API（导入函数 + setup）",
+        "能说明两种风格是同一底层系统的两套接口，核心概念通用",
+        "能复述官方建议：完整 SPA + 构建工具场景更推荐组合式 API + SFC"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.api-styles.r1",
+          "prompt": "选项式 API 里，状态与方法大致放在哪些选项？通过什么访问？",
+          "answer_keys": [
+            "data / methods 等选项",
+            "通过组件实例 this 访问"
+          ]
+        },
+        {
+          "id": "vue.api-styles.r2",
+          "prompt": "组合式 API 在 SFC 中常与什么搭配？模板如何拿到变量？",
+          "answer_keys": [
+            "常与 <script setup> 搭配",
+            "setup 中顶层绑定可直接用于模板"
+          ]
+        },
+        {
+          "id": "vue.api-styles.r3",
+          "prompt": "生产项目选型：无构建增强 vs 完整 SPA，官方大致建议？",
+          "answer_keys": [
+            "低复杂度/无构建：选项式也可",
+            "完整 SPA：推荐组合式 + SFC"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "把同一计数器分别用 Options 与 <script setup> 各写一版（演练场即可）。",
+        "steps": [
+          "用 data + methods 写一个 count 按钮。",
+          "再用 <script setup> + ref 写功能相同的版本。",
+          "列出两版在「状态声明」与「事件处理」上的对应关系。"
+        ],
+        "expect": "能互相转译两种风格的最小计数器；明白不是两套互斥框架。"
+      },
+      "misconceptions": [
+        "以为必须二选一且学了组合式就完全不能读选项式代码。",
+        "以为选项式与组合式是两套互不兼容的运行时。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-explain-core"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.sfc",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.create-app",
+        "vue.api-styles"
+      ],
+      "title": "单文件组件（SFC）结构与价值",
+      "review_weight": 5,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能说出 .vue 文件由 <script>、<template>、<style> 组成",
+        "能说明 SFC 需要构建工具（如 Vite）编译为 JS/CSS",
+        "能列举至少三条使用 SFC 的收益（模块化、作用域 CSS、HMR、预编译模板等）"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.sfc.r1",
+          "prompt": "SFC 三个经典块分别对应什么？",
+          "answer_keys": [
+            "script：逻辑",
+            "template：视图",
+            "style：样式"
+          ]
+        },
+        {
+          "id": "vue.sfc.r2",
+          "prompt": "为什么浏览器不能直接「打开一个 .vue 文件就跑」？",
+          "answer_keys": [
+            "SFC 是框架指定格式",
+            "需 @vue/compiler-sfc / Vite 等编译成标准 JS 模块"
+          ]
+        },
+        {
+          "id": "vue.sfc.r3",
+          "prompt": "举两条官方强调的 SFC 优点。",
+          "answer_keys": [
+            "相关关注点内聚",
+            "预编译模板 / 组件作用域 CSS / HMR / IDE 支持等任一两条"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在 Vite 项目中新建一个 HelloWorld.vue 并在 App 中引入。",
+        "steps": [
+          "新建 components/HelloWorld.vue，含 script/template/style。",
+          "在 App.vue 中 import 并在模板中使用。",
+          "给 style 加上 scoped，确认样式大致只作用于该组件。"
+        ],
+        "expect": "组件可渲染；理解 SFC 是推荐的组件组织方式且依赖构建。"
+      },
+      "misconceptions": [
+        "以为关注点分离必须拆成三个大文件层，组件内聚是「不规范」。",
+        "在无构建 CDN 页面里硬写 .vue 文件路径并期望生效。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-sfc-template"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.script-setup",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.sfc",
+        "vue.api-styles"
+      ],
+      "title": "<script setup> 语法入门",
+      "review_weight": 5,
+      "estimated_minutes": 35,
+      "objectives": [
+        "能说明 <script setup> 是在编译期处理的语法糖，便于使用组合式 API",
+        "能理解顶层导入、变量、函数会暴露给模板",
+        "能写出带 ref 与事件处理函数的最小 <script setup> 组件"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.script-setup.r1",
+          "prompt": "<script setup> 相对手写 setup() return 的主要便利是什么？",
+          "answer_keys": [
+            "不必手动 return 大量绑定",
+            "顶层绑定自动可用于模板"
+          ]
+        },
+        {
+          "id": "vue.script-setup.r2",
+          "prompt": "在 <script setup> 里修改 ref 计数，JS 中要写什么？模板里呢？",
+          "answer_keys": [
+            "脚本中用 count.value++",
+            "模板中通常直接写 count / count++（自动解包）"
+          ]
+        },
+        {
+          "id": "vue.script-setup.r3",
+          "prompt": "没有 SFC 时还能用组合式 API 吗？",
+          "answer_keys": [
+            "可以，在 setup() 选项中使用",
+            "只是没有 <script setup> 那么省事"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "把一个 Options 风格小组件改写成 <script setup>。",
+        "steps": [
+          "选一个仅含 data + methods 的计数/开关组件。",
+          "改写为 <script setup> + ref + 函数。",
+          "确认模板事件与展示行为一致。"
+        ],
+        "expect": "改写后行为一致；能解释为何模板不写 .value。"
+      },
+      "misconceptions": [
+        "在 <script setup> 的 JS 里忘记 .value 导致逻辑错误。",
+        "以为 <script setup> 是运行时新 API，与编译无关。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-sfc-template",
+        "vue-stage1-reactivity"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.template-text",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.sfc"
+      ],
+      "title": "模板语法：文本插值与表达式",
+      "review_weight": 4,
+      "estimated_minutes": 35,
+      "objectives": [
+        "能使用 {{ }} Mustache 语法做文本插值",
+        "能说明双大括号按文本插值，插入 HTML 需 v-html（并知晓 XSS 风险）",
+        "能区分模板中合法的「单一表达式」与非法语句/控制流"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.template-text.r1",
+          "prompt": "最基本的文本绑定语法是什么？值从哪来？",
+          "answer_keys": [
+            "双大括号 {{ msg }}",
+            "来自组件实例/setup 暴露的状态"
+          ]
+        },
+        {
+          "id": "vue.template-text.r2",
+          "prompt": "为什么一般不要对用户输入使用 v-html？",
+          "answer_keys": [
+            "可能导致 XSS",
+            "只应在内容可信时使用"
+          ]
+        },
+        {
+          "id": "vue.template-text.r3",
+          "prompt": "模板绑定里写 {{ var a = 1 }} 或 {{ if (ok) ... }} 为什么不行？",
+          "answer_keys": [
+            "只支持单一表达式",
+            "不是任意语句或控制流结构"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在组件模板中练习插值、简单表达式，并对比 v-html。",
+        "steps": [
+          "绑定一个字符串 message，用 {{ message }} 展示。",
+          "再写 {{ message.split('').reverse().join('') }} 观察表达式能力。",
+          "用一小段可信静态 HTML 对比 {{ }} 与 v-html 的渲染差异（勿插入不可信内容）。"
+        ],
+        "expect": "理解插值 vs HTML 插入；能判断表达式是否合法。"
+      },
+      "misconceptions": [
+        "把 Vue 模板当成字符串拼接引擎到处 v-html。",
+        "在插值里写完整 if/for 语句。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-sfc-template"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.v-bind",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.template-text"
+      ],
+      "title": "v-bind 与 Attribute 绑定",
+      "review_weight": 4,
+      "estimated_minutes": 35,
+      "objectives": [
+        "能说明 attribute 不能用 {{ }}，应使用 v-bind / : 简写",
+        "能写出 :id=\"dynamicId\" 与同名简写（Vue 3.4+）的基本形式",
+        "能说明布尔 attribute 与一次绑定多个 attribute 对象的用法概要"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.v-bind.r1",
+          "prompt": "如何把动态 id 绑到元素上？简写是什么？",
+          "answer_keys": [
+            "v-bind:id=\"dynamicId\"",
+            "简写 :id=\"dynamicId\""
+          ]
+        },
+        {
+          "id": "vue.v-bind.r2",
+          "prompt": "绑定值为 null/undefined 时，attribute 通常会怎样？",
+          "answer_keys": [
+            "该 attribute 会从渲染的元素上移除"
+          ]
+        },
+        {
+          "id": "vue.v-bind.r3",
+          "prompt": "v-bind=\"objectOfAttrs\"（不带参数）做什么？",
+          "answer_keys": [
+            "把对象上的多个 attribute 一次性绑定到元素"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "做一个按钮：用 :disabled 绑定布尔值，并用对象形式绑定 class/id 之一。",
+        "steps": [
+          "声明 isDisabled 与 attrs 对象。",
+          "模板使用 :disabled=\"isDisabled\" 与 v-bind=\"attrs\"（或分别绑定）。",
+          "切换布尔值，在开发者工具中观察 attribute 出现/消失。"
+        ],
+        "expect": "掌握 : 简写与布尔 attribute 行为；知道双大括号不能写在 HTML attribute 位置。"
+      },
+      "misconceptions": [
+        "在 attribute 里写 id=\"{{ id }}\" 之类的 Mustache。",
+        "混淆原生 attribute 与 Vue 指令简写，以为 : 会出现在最终 DOM 里。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-sfc-template"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.directives",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.v-bind"
+      ],
+      "title": "指令入门：参数、动态参数与修饰符",
+      "review_weight": 4,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能定义指令：以 v- 前缀的特殊 attribute，在表达式变化时更新 DOM",
+        "能解释指令参数（如 v-bind:href、v-on:click）与 : / @ 简写",
+        "能说明修饰符是点开头后缀（如 @submit.prevent）"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.directives.r1",
+          "prompt": "什么是指令？举两个内置例子。",
+          "answer_keys": [
+            "带 v- 前缀的特殊 attribute",
+            "如 v-if、v-bind、v-on、v-html 等"
+          ]
+        },
+        {
+          "id": "vue.directives.r2",
+          "prompt": "v-on:click 的简写是什么？参数是什么？",
+          "answer_keys": [
+            "@click",
+            "参数是事件名 click"
+          ]
+        },
+        {
+          "id": "vue.directives.r3",
+          "prompt": "@submit.prevent 里的 .prevent 叫什么？作用直觉是什么？",
+          "answer_keys": [
+            "修饰符",
+            "调用事件的 preventDefault 一类行为"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "在表单上用 @submit.prevent 阻止默认提交，并用 :href 绑一个链接。",
+        "steps": [
+          "写一个 <form @submit.prevent=\"onSubmit\">，onSubmit 里 console/改状态。",
+          "写一个 <a :href=\"url\">，修改 url 看属性变化。",
+          "可选：用 @[eventName] 或 :[attrName] 体验动态参数（注意语法限制）。"
+        ],
+        "expect": "理解指令 = 参数 + 表达式 + 可选修饰符；掌握 : 与 @ 简写。"
+      },
+      "misconceptions": [
+        "把修饰符当成普通 CSS class。",
+        "在 DOM 内模板里使用复杂动态参数却忽略 HTML 属性名限制。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-sfc-template"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.ref",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.script-setup"
+      ],
+      "title": "响应式基础：ref()",
+      "review_weight": 5,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能用 ref() 声明响应式状态并理解 .value 读写",
+        "能说明模板中顶层 ref 会自动解包",
+        "能解释为何需要 ref：以便追踪读取与触发更新"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.ref.r1",
+          "prompt": "const count = ref(0) 后，在脚本里如何读/写？",
+          "answer_keys": [
+            "读 count.value",
+            "写 count.value = ... 或 count.value++"
+          ]
+        },
+        {
+          "id": "vue.ref.r2",
+          "prompt": "模板里写 {{ count }} 为什么通常不用 .value？",
+          "answer_keys": [
+            "模板中顶层 ref 自动解包",
+            "为书写便利"
+          ]
+        },
+        {
+          "id": "vue.ref.r3",
+          "prompt": "一句话：ref 的 .value 对响应式系统的意义？",
+          "answer_keys": [
+            "通过 getter/setter 拦截访问与修改",
+            "从而依赖追踪并在变更时触发更新"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "用 <script setup> + ref 实现计数器，并在脚本中打印 .value。",
+        "steps": [
+          "声明 const count = ref(0) 与 increment 函数。",
+          "按钮 @click 绑定 increment；模板展示 count。",
+          "在 increment 里 console.log(count.value)，确认脚本必须用 .value。"
+        ],
+        "expect": "计数器工作；能清楚区分脚本 .value 与模板解包。"
+      },
+      "misconceptions": [
+        "在脚本里写 count++ 却期望 ref 对象自增。",
+        "以为改了普通 let 变量模板也会更新。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-reactivity"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.reactive",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.ref"
+      ],
+      "title": "reactive()、深层响应与选型",
+      "review_weight": 4,
+      "estimated_minutes": 40,
+      "objectives": [
+        "能用 reactive() 创建响应式对象并在模板中读取属性",
+        "能说出 reactive 的主要局限（值类型、整体替换、解构丢响应）",
+        "能复述官方建议：优先用 ref 作为声明状态的主要 API"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.reactive.r1",
+          "prompt": "reactive 适合持有什么？能否直接 reactive(1)？",
+          "answer_keys": [
+            "对象/数组/集合等对象类型",
+            "不能用于 string/number/boolean 等原始类型"
+          ]
+        },
+        {
+          "id": "vue.reactive.r2",
+          "prompt": "let state = reactive({count:0}) 后再 state = reactive({count:1}) 有何风险？",
+          "answer_keys": [
+            "丢失与原引用的响应性连接",
+            "应保持同一代理引用并改属性"
+          ]
+        },
+        {
+          "id": "vue.reactive.r3",
+          "prompt": "为何指南更推荐 ref 作为主 API？",
+          "answer_keys": [
+            "避免 reactive 的局限",
+            "ref 可包装任意类型且传递时保留响应连接"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "对比 ref(对象) 与 reactive(对象) 的读写，并演示一次解构丢响应。",
+        "steps": [
+          "用 reactive({ count: 0 }) 做按钮自增。",
+          "尝试 let { count } = state; count++，观察是否影响视图。",
+          "改用 ref 持有对象或始终通过 state.count 修改，总结推荐写法。"
+        ],
+        "expect": "理解深层响应；能说明解构/替换陷阱；倾向以 ref 为主。"
+      },
+      "misconceptions": [
+        "随意整体替换 reactive 对象还以为视图会更新。",
+        "解构原始属性后仍以为保持响应式。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-reactivity"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.tooling",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.dev-workflow",
+        "vue.sfc"
+      ],
+      "title": "IDE、官方扩展与工具链提示",
+      "review_weight": 3,
+      "estimated_minutes": 25,
+      "objectives": [
+        "能说出推荐 IDE 配置：VS Code + Vue - Official 扩展",
+        "能知道更多工具细节在「工具链指南」，Vite 细节看 Vite 文档",
+        "能说明若选了 TypeScript 应阅读 Vue 的 TS 指南（本包不展开进阶）"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.tooling.r1",
+          "prompt": "官方快速上手推荐的 IDE 组合是什么？",
+          "answer_keys": [
+            "Visual Studio Code",
+            "Vue - Official 扩展"
+          ]
+        },
+        {
+          "id": "vue.tooling.r2",
+          "prompt": "想了解 Vite 背后细节应去哪？",
+          "answer_keys": [
+            "Vite 文档",
+            "工具链指南也有整合讨论"
+          ]
+        },
+        {
+          "id": "vue.tooling.r3",
+          "prompt": "脚手架勾选 TypeScript 后，下一步学习应看什么？",
+          "answer_keys": [
+            "Vue 的 TypeScript 使用指南",
+            "而不是只假设「和普通 TS 完全一样无差别」"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "检查本机编辑器是否具备 Vue SFC 支持，并记下缺口。",
+        "steps": [
+          "在 VS Code/兼容编辑器中打开 .vue 文件，看模板高亮与组件跳转是否可用。",
+          "若缺失，安装 Vue - Official（或编辑器对应方案）并重开文件。",
+          "写下你当前工具链：包管理器、是否 TS、是否已装扩展。"
+        ],
+        "expect": "SFC 编辑体验可用或已明确待办；知道文档入口，不把工具问题误当成 Vue 概念问题。"
+      },
+      "misconceptions": [
+        "把编译/扩展报错全当成「Vue 运行时坏了」。",
+        "从未装 Vue 支持扩展却抱怨模板里没有提示。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-scaffold"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "vue.next-path",
+      "domain": "vue3-quickstart",
+      "stage": 1,
+      "deps": [
+        "vue.dev-workflow",
+        "vue.ref",
+        "vue.directives"
+      ],
+      "title": "框架选型提示与 Stage1 下一步",
+      "review_weight": 3,
+      "estimated_minutes": 30,
+      "objectives": [
+        "能说明仅在需要 SSR 等能力时才优先考虑 Nuxt 等框架，否则 Vite SPA 更直接",
+        "能列出 Stage1 之后常见的基础主题方向：条件/列表渲染、事件、表单、组件基础等",
+        "能把「快速上手」学到的脚手架 + SFC + 模板 + ref 串成一条最小闭环"
+      ],
+      "recall_prompts": [
+        {
+          "id": "vue.next-path.r1",
+          "prompt": "不需要 SSR 时，文档更倾向直接用什么？",
+          "answer_keys": [
+            "Vite 搭建的 Vue 应用",
+            "不必仅仅因为「是框架」就上 Nuxt"
+          ]
+        },
+        {
+          "id": "vue.next-path.r2",
+          "prompt": "Stage1 闭环用四个关键词怎么概括？",
+          "answer_keys": [
+            "脚手架/Vite",
+            "createApp 挂载",
+            "SFC + 模板绑定",
+            "ref 响应式"
+          ]
+        },
+        {
+          "id": "vue.next-path.r3",
+          "prompt": "举两个本包之后应继续学习的基础指南主题。",
+          "answer_keys": [
+            "条件渲染 / 列表渲染",
+            "事件处理 / 表单绑定 / 组件基础 等"
+          ]
+        }
+      ],
+      "micro_lab": {
+        "goal": "写一份个人「Stage1 通关清单」并标出下一步要读的两篇官方指南。",
+        "steps": [
+          "对照本包节点，勾选已掌握项（脚手架、挂载、SFC、插值、v-bind、ref）。",
+          "打开 cn.vuejs.org 指南目录，选两篇「基础」续篇写入计划。",
+          "明确是否需要 SSR：若不需要，保持 Vite SPA 路线。"
+        ],
+        "expect": "有诚实自检清单与下一步阅读目标；无假进度数据。"
+      },
+      "misconceptions": [
+        "Stage1 未通就跳进生态框架细节。",
+        "把「装过 Nuxt」当成已经掌握 Vue 基础。"
+      ],
+      "checkpoint_tags": [
+        "vue-stage1-scaffold",
+        "vue-stage1-reactivity"
+      ],
+      "placeholder": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "vue-stage1-explain-core",
+      "stage": 1,
+      "title": "能说明 Vue 的声明式渲染与响应性",
+      "method": "口述 + 最小计数器对照",
+      "related_nodes": [
+        "vue.what-is",
+        "vue.progressive",
+        "vue.cdn",
+        "vue.api-styles",
+        "vue.create-app"
+      ],
+      "items": [
+        {
+          "id": "core-decl",
+          "label": "一句话解释声明式渲染"
+        },
+        {
+          "id": "core-react",
+          "label": "一句话解释响应性更新 DOM"
+        },
+        {
+          "id": "core-progressive",
+          "label": "举例两种渐进式使用方式"
+        },
+        {
+          "id": "core-api",
+          "label": "对比 Options 与 Composition 各 2 点"
+        }
+      ]
+    },
+    {
+      "id": "vue-stage1-scaffold",
+      "stage": 1,
+      "title": "能用 create-vue/Vite 拉起并构建项目",
+      "method": "产出物：本地项目可运行 + build 出 dist（路径仅本地引用）",
+      "related_nodes": [
+        "vue.create-vue",
+        "vue.dev-workflow",
+        "vue.create-app",
+        "vue.tooling",
+        "vue.next-path"
+      ],
+      "items": [
+        {
+          "id": "sc-create",
+          "label": "使用 create-vue 生成项目"
+        },
+        {
+          "id": "sc-dev",
+          "label": "npm install && npm run dev 可访问"
+        },
+        {
+          "id": "sc-build",
+          "label": "npm run build 生成 dist"
+        },
+        {
+          "id": "sc-entry",
+          "label": "能指出 createApp/mount 与 App.vue"
+        },
+        {
+          "id": "sc-ide",
+          "label": "编辑器具备 Vue SFC 支持或已记录缺口"
+        }
+      ]
+    },
+    {
+      "id": "vue-stage1-sfc-template",
+      "stage": 1,
+      "title": "能编写 SFC 并使用模板绑定/指令简写",
+      "method": "手写小组件：插值 + v-bind + 事件简写",
+      "related_nodes": [
+        "vue.sfc",
+        "vue.script-setup",
+        "vue.template-text",
+        "vue.v-bind",
+        "vue.directives"
+      ],
+      "items": [
+        {
+          "id": "sfc-blocks",
+          "label": "写出含 script/template/style 的 .vue"
+        },
+        {
+          "id": "sfc-interp",
+          "label": "正确使用 {{ }} 与合法表达式"
+        },
+        {
+          "id": "sfc-bind",
+          "label": "使用 :attr / v-bind 绑定 attribute"
+        },
+        {
+          "id": "sfc-on",
+          "label": "使用 @event 与至少一个修饰符或 prevent 示例"
+        }
+      ]
+    },
+    {
+      "id": "vue-stage1-reactivity",
+      "stage": 1,
+      "title": "能用 ref 管理状态并说明 reactive 取舍",
+      "method": "手写 ref 计数器 + 口述 reactive 局限",
+      "related_nodes": [
+        "vue.script-setup",
+        "vue.ref",
+        "vue.reactive",
+        "vue.next-path"
+      ],
+      "items": [
+        {
+          "id": "ref-value",
+          "label": "脚本中正确使用 .value"
+        },
+        {
+          "id": "ref-template",
+          "label": "说明模板顶层 ref 自动解包"
+        },
+        {
+          "id": "ref-why",
+          "label": "解释 ref 为何便于追踪"
+        },
+        {
+          "id": "reactive-limit",
+          "label": "说出 reactive ≥2 条局限并倾向用 ref"
+        }
+      ]
+    }
+  ]
+}

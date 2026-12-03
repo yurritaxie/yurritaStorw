@@ -1,0 +1,14 @@
+{
+  "contentPackVersion": "v1.0",
+  "packs": [
+    {
+      "id": "vue-stage1",
+      "file": "stage1.json",
+      "stage": 1,
+      "domain": "vue3-quickstart",
+      "stack": "vue",
+      "libraryDir": "library",
+      "contentPackVersion": "v1.0"
+    }
+  ]
+}
