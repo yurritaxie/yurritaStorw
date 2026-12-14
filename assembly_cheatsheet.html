@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇编对照复习表</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --line: #d8dee4;
+    --soft: #f6f8fa;
+    --teal: #0f766e;
+    --blue: #1d4ed8;
+    --amber: #b45309;
+    --purple: #7e22ce;
+    --green: #15803d;
+    --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 24px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.3px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+  p { margin: 8px 0 12px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .note {
+    background: var(--soft);
+    border-left: 4px solid var(--blue);
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 6px;
+  }
+  .table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    margin-right: 6px;
+  }
+  .t-teal { background: var(--teal); }
+  .t-blue { background: var(--blue); }
+  .t-amber { background: var(--amber); }
+  .t-purple { background: var(--purple); }
+  .t-green { background: var(--green); }
+  .t-red { background: var(--red); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h3 { margin-top: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .steps li { margin: 6px 0; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media print {
+    body { padding: 0; font-size: 12px; }
+    h2 { page-break-after: avoid; }
+    table, figure { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>x86-64 ↔ ARM64 汇编对照复习表</h1>
+<p class="sub">基于 CLion 调试截图整理。你的 Mac 是 Apple Silicon（arm64e，带指针认证），所以看到的是 ARM64 汇编；教程里的 <code>eax</code> / <code>dword ptr</code> 是 x86-64 Intel 语法。两者原理相同，写法不同。</p>
+
+<div class="note">
+<strong>总原则：</strong>x86 是 CISC，允许内存直接参与运算；ARM 是 RISC（load/store 架构），运算只能在寄存器里做，内存必须先 <code>ldr/ldur</code> 进来，算完再 <code>str/stur</code> 出去。所以 ARM 看起来指令更多、更啰嗦，尤其在 <code>-O0</code> 未优化时。
+</div>
+
+<h2>1. 指令逐条对照</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>教程 x86-64（Intel）</th><th>你的 ARM64（Apple Silicon）</th><th>语义</th><th>关键差异</th></tr>
+</thead>
+<tbody>
+<tr><td><code>mov eax, dword ptr [c]</code></td><td><code>ldur w8, [x29, #-0xc]</code></td><td>读局部变量 <code>c</code> 到寄存器</td><td>x86 可直接拿内存当源；ARM 必须用 load 指令</td></tr>
+<tr><td><code>mov ecx, dword ptr [b]</code></td><td><code>ldr w9, [sp, #0x10]</code></td><td>读局部变量 <code>b</code></td><td><code>[x29,#-0xc]</code> 是帧指针相对寻址；<code>[sp,#0x10]</code> 是栈指针相对寻址</td></tr>
+<tr><td><code>add ecx, eax</code></td><td><code>add w8, w8, w9</code></td><td>相加</td><td>x86 两操作数 <code>dst += src</code>；ARM 三操作数 <code>dst = a + b</code></td></tr>
+<tr><td><code>mov eax, ecx</code></td><td>通常省略，或 <code>mov w0, w8</code></td><td>结果移到约定寄存器</td><td>ARM 可直接指定目标寄存器，不需要频繁搬运</td></tr>
+<tr><td><code>mov dword ptr [a], eax</code></td><td><code>stur w8, [x29, #-0x8]</code></td><td>写回局部变量 <code>a</code></td><td>x86 可直接写内存；ARM 必须用 store 指令</td></tr>
+<tr><td><code>inc dword ptr [c]</code></td><td><code>add w9, w9, #1</code> + <code>str w9, [sp,#0x10]</code></td><td>变量自增</td><td>x86 一条指令改内存；ARM 是 load → add → store 三步</td></tr>
+<tr><td><code>dec dword ptr [c]</code></td><td><code>subs w9, w9, #1</code> + <code>str w9, [sp,#0x10]</code></td><td>变量自减</td><td><code>s</code> 后缀表示顺便更新条件标志位</td></tr>
+<tr><td><code>mov eax, 200</code></td><td><code>mov w8, #0xc8</code> <span class="sub">; =200</span></td><td>装载立即数</td><td><code>w</code> 表示 32 位；CLion 会把 <code>0xc8</code> 注释成十进制</td></tr>
+<tr><td><code>xor eax, eax</code></td><td><code>mov w8, #0</code> / <code>stur wzr, [x29,#-4]</code></td><td>清零</td><td><code>wzr</code> 是 32 位零寄存器，<code>xzr</code> 是 64 位</td></tr>
+<tr><td><code>lea rax, [fmt]</code> / <code>mov rcx, offset fmt</code></td><td><code>adrp x0, 0</code> + <code>add x0, x0, #0xcec</code></td><td>取字符串地址</td><td>ARM 位置无关寻址分两步：页基址 + 页内偏移</td></tr>
+<tr><td><code>call printf</code></td><td><code>bl 0x102d34ce0</code> <span class="sub">; symbol stub for: printf</span></td><td>调用函数</td><td><code>bl</code> = branch with link；macOS 通过 stub 跳到动态库</td></tr>
+<tr><td><code>push rbp; mov rbp,rsp; sub rsp,0x20</code></td><td><code>sub sp,sp,#0x30</code>; <code>stp x29,x30,[sp,#0x20]</code>; <code>add x29,sp,#0x20</code></td><td>函数序言</td><td>ARM 显式保存帧指针 <code>x29</code> 和链接寄存器 <code>x30</code></td></tr>
+<tr><td><code>leave; ret</code></td><td><code>ldp x29,x30,[sp,#0x20]</code>; <code>add sp,sp,#0x30</code>; <code>ret</code></td><td>函数收尾</td><td>ARM 分别恢复 fp、返回地址、栈指针</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2. 寄存器速记</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>教程 x86-64</th><th>你的 ARM64</th><th>作用</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td><code>eax</code> / <code>rax</code></td><td><code>w0</code> / <code>x0</code></td><td>返回值、第一参数、临时值</td><td><code>w</code> 是 <code>x</code> 的低 32 位</td></tr>
+<tr><td><code>ecx</code> / <code>rcx</code></td><td><code>w1</code> / <code>x1</code>，或临时 <code>w8/w9</code></td><td>参数 / 临时值</td><td>Windows x64 用 <code>rcx</code> 传第一参数；System V 用 <code>rdi</code></td></tr>
+<tr><td><code>ebp</code> / <code>rbp</code></td><td><code>x29</code></td><td>帧指针 fp</td><td>局部变量常用 <code>[x29,#负数]</code> 寻址</td></tr>
+<tr><td><code>esp</code> / <code>rsp</code></td><td><code>sp</code></td><td>栈指针</td><td><code>[sp,#偏移]</code> 也是局部变量槽</td></tr>
+<tr><td><code>eip</code> / <code>rip</code></td><td><code>pc</code></td><td>指令指针</td><td>调试时蓝色高亮行就是当前 pc</td></tr>
+<tr><td><code>xor eax,eax</code></td><td><code>wzr</code> / <code>xzr</code></td><td>零值</td><td>ARM 有专门的零寄存器，不需要靠指令清零</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 这段程序的数据流</h2>
+<p>给栈槽起名字后就很好读：</p>
+<ul>
+  <li><code>[x29,#-0xc]</code> = <strong>x = 200</strong></li>
+  <li><code>[sp,#0x10]</code> = <strong>y = 100</strong></li>
+  <li><code>[x29,#-0x8]</code> = <strong>r</strong>，每次计算结果</li>
+  <li><code>[sp,#0xc]</code> = <strong>main 返回值槽</strong>，初始化为 0，最后 <code>ldr w0,[sp,#0xc]</code> 装进 <code>w0</code></li>
+</ul>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>阶段</th><th>C 表达式</th><th>关键指令</th><th>x</th><th>y</th><th>打印值</th></tr></thead>
+<tbody>
+<tr><td>初始化</td><td><code>int x=200, y=100;</code></td><td><code>mov #0xc8</code> / <code>mov #0x64</code></td><td>200</td><td>100</td><td>—</td></tr>
+<tr><td>第 1 段</td><td><code>x + ++y</code></td><td><code>add w9,w9,#1</code> 后用 <code>w9</code></td><td>200</td><td>101</td><td><strong>301</strong></td></tr>
+<tr><td>第 2 段</td><td><code>x + y++</code></td><td><code>add w10,w9,#1</code> 存回，但用旧 <code>w9</code> 相加</td><td>200</td><td>102</td><td><strong>301</strong></td></tr>
+<tr><td>第 3 段</td><td><code>x + --y</code></td><td><code>subs w9,w9,#1</code> 后用 <code>w9</code></td><td>200</td><td>101</td><td><strong>301</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+<strong>识别前缀 / 后缀自增的诀窍：</strong>看“参与加法的寄存器”是新的还是旧的。<br>
+<code>add w9,w9,#1</code> 后直接用 <code>w9</code> 相加 → 先加后用 → <code>++y</code>。<br>
+<code>add w10,w9,#1</code> 存回 <code>y</code>，但加法仍用 <code>w9</code> → 先用后加 → <code>y++</code>。
+</div>
+
+<h2>4. 函数序言 / 收尾模板</h2>
+<div class="grid">
+  <div class="card">
+    <h3><span class="tag t-teal">序言</span>进入函数</h3>
+<pre><code>sub  sp, sp, #0x30        ; 分配 48 字节栈帧
+stp  x29, x30, [sp,#0x20] ; 保存 fp 和返回地址
+add  x29, sp, #0x20       ; x29 = 当前 fp</code></pre>
+    <p class="sub">之后的 <code>[x29,#-0xc]</code> 就是“当前函数栈帧里的局部变量”。</p>
+  </div>
+  <div class="card">
+    <h3><span class="tag t-green">收尾</span>返回调用者</h3>
+<pre><code>ldr  w0, [sp,#0xc]        ; 返回值装入 w0
+ldp  x29, x30, [sp,#0x20] ; 恢复 fp 和返回地址
+add  sp, sp, #0x30        ; 释放栈帧
+ret</code></pre>
+    <p class="sub"><code>w0</code> 是 ARM64 整数返回值的约定寄存器。</p>
+  </div>
+</div>
+
+<h2>5. 常用指令小字典</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>指令</th><th>读法</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td><code>ldr / ldur</code></td><td>load register，从内存读到寄存器；<code>ur</code> 是无法对齐偏移版本，常用于 <code>[x29,#负数]</code></td><td><code>ldur w8, [x29,#-0xc]</code></td></tr>
+<tr><td><code>str / stur</code></td><td>store register，从寄存器写到内存</td><td><code>str w9, [sp,#0x10]</code></td></tr>
+<tr><td><code>ldp / stp</code></td><td>load/store pair，一次读写两个寄存器</td><td><code>stp x29,x30,[sp,#0x20]</code></td></tr>
+<tr><td><code>add / sub / subs</code></td><td>加减；<code>subs</code> 还会更新标志位</td><td><code>subs w9,w9,#1</code></td></tr>
+<tr><td><code>mov</code></td><td>传送立即数或寄存器值</td><td><code>mov w8,#0xc8</code></td></tr>
+<tr><td><code>adrp + add</code></td><td>取 64 位地址：先取页基址，再加页内偏移</td><td><code>adrp x0,0</code> / <code>add x0,x0,#0xcec</code></td></tr>
+<tr><td><code>bl</code></td><td>branch with link，函数调用</td><td><code>bl printf</code></td></tr>
+<tr><td><code>ret</code></td><td>函数返回</td><td><code>ret</code></td></tr>
+<tr><td><code>wzr / xzr</code></td><td>零寄存器，读出永远是 0</td><td><code>stur wzr,[x29,#-4]</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>6. 读一段陌生汇编的步骤</h2>
+<ol class="steps">
+  <li><strong>找初始化</strong>：<code>mov #立即数</code> + <code>str/stur</code>，给每个栈槽起名字（如 x、y、r）。</li>
+  <li><strong>找 load</strong>：<code>ldr/ldur</code> 把变量取到 <code>w8/w9/w10</code>。</li>
+  <li><strong>找运算</strong>：<code>add/sub</code> 看谁参与运算，尤其注意前缀自增用新寄存器、后缀自增用旧寄存器。</li>
+  <li><strong>找调用</strong>：<code>adrp/add x0</code> 是字符串，<code>bl</code> 是调用；调用前算出的值通常就是要打印的值。</li>
+  <li><strong>找收尾</strong>：<code>ldp</code> / <code>add sp</code> / <code>ret</code>，<code>w0</code> 是返回值。</li>
+</ol>
+
+<h2>7. 调试操作备忘</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>目的</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>打开反汇编（调试中）</td><td>Debug 工具窗口 → 右键栈帧 → <strong>Disassemble</strong></td></tr>
+<tr><td>静态看某个 .c 的汇编</td><td>编辑器右键 → <strong>Show Assembly</strong>；或 Find Action（<code>Cmd+Shift+A</code>）搜 <code>Show Assembly</code></td></tr>
+<tr><td>让源码和汇编更对应</td><td>编译参数加 <code>-O0 -g</code>，然后刷新汇编视图</td></tr>
+<tr><td>汇编里单步</td><td><code>F7</code> / <code>F8</code>，一次走一条指令；跳过库函数用 <code>F8</code></td></tr>
+<tr><td>看寄存器</td><td>Debug → Variables → <strong>Registers</strong>；右键可设为 Always Show</td></tr>
+<tr><td>Intel 语法</td><td>Options 菜单可切，但仅 x86 目标可用；ARM 上是灰的，正常</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>8. 标注截图回顾</h2>
+
+<figure>
+  <img src="clion_disassembly_annotated.png" alt="第一次标注：Debug 按钮与反汇编入口">
+  <figcaption>第一步：点 Debug，停在断点；底部调试窗口右键栈帧 → Disassemble。</figcaption>
+</figure>
+
+<figure>
+  <img src="clion_disassembly_step2.png" alt="第二步标注：右键调用栈帧">
+  <figcaption>第二步：右键 <code>main main.cpp:6</code> 这行，选 Disassemble。</figcaption>
+</figure>
+
+<figure>
+  <img src="clion_assembly_line_by_line.png" alt="逐行解释的汇编截图">
+  <figcaption>第三步：右侧颜色分组逐行解释——青=序言，蓝=初始化，橙=计算，紫=printf，绿=返回。</figcaption>
+</figure>
+
+<footer>
+本表根据本机 Apple Silicon / arm64e 环境下的 CLion 调试截图整理。x86-64 侧为教程示例，ARM64 侧为本机实际反汇编；两者是同一类原理在不同指令集上的实现，按语义对照即可。
+</footer>
+
+</main>
+</body>
+</html>
